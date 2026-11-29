@@ -26,6 +26,19 @@
   display: grid; place-items: center; background: var(--action); color: #fff; font-size: 1.4rem; }
 .pick.lose { opacity: .35; transform: scale(.97); }
 .pick:focus-visible, .bar button:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+.scene { position: relative; }
+.decor { position: absolute; pointer-events: none; height: auto; z-index: 0; }
+.decor.pendu { top: -14px; left: 8px; width: 104px; }
+.decor.salut { top: 150px; right: 0; width: 140px; }
+.decor.assis { bottom: -10px; left: 16px; width: 104px; }
+.decor.papier { bottom: -4px; right: 18px; width: 108px; }
+@media (max-width: 899px) {
+  .q { padding: 0 40px; }
+  .q small { font-size: .68em; }
+  .decor.pendu { top: -12px; left: -8px; width: 46px; }
+  .decor.papier { top: -2px; bottom: auto; right: -8px; width: 48px; }
+  .decor.salut, .decor.assis { display: none; }
+}
 .demo { max-width: 520px; margin: 0 auto; }
 .demo[hidden] { display: none; }
 .demo-etiquette { margin: 0 0 10px; text-align: center; font-size: .85rem; color: var(--ink-soft); }
@@ -144,6 +157,11 @@ td img { width: 44px; height: 55px; object-fit: cover; border-radius: 8px; displ
 
   <main>
     <section id="view-voter">
+      <div class="scene">
+      <img class="decor pendu" src="decor/pendu.webp" alt="">
+      <img class="decor salut" src="decor/salut.webp" alt="">
+      <img class="decor assis" src="decor/assis.webp" alt="">
+      <img class="decor papier" src="decor/papier.webp" alt="">
       <p class="q">Quel lutin est le plus farceur ?<br><small>Touchez la photo que vous préférez</small></p>
       <div class="duel" hidden>
         <button type="button" class="pick" id="pick-a"><img alt=""><span></span></button>
@@ -162,6 +180,7 @@ td img { width: 44px; height: 55px; object-fit: cover; border-radius: 8px; displ
       <div class="bar">
         <p class="mine" id="mine"><span class="chargement" aria-hidden="true"></span>Chargement des photos…</p>
         <button type="button" id="skip" hidden>Je n'arrive pas à choisir</button>
+      </div>
       </div>
       <div class="follow" id="follow" hidden></div>
       <section class="envoi" id="envoi">
