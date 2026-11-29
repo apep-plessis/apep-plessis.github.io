@@ -12,7 +12,7 @@ const PROMOS = [
   },
   {
     titre: "Bourse aux jouets",
-    detail: "Samedi 5 déc. · 9h-16h · entrée libre",
+    detail: "Samedi 5 déc. · 9h-16h · entrée\u00a0libre",
     image: "bourse.webp",
     couleur: "#b8553a",
     texte: "Bourse aux jouets le samedi 5 décembre, de 9h à 16h, salle Suzanne Lelay. Entrée libre, buvette sur place : des idées cadeaux avant Noël.",
