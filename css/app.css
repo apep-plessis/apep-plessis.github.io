@@ -525,19 +525,41 @@ footer {
   .sheet { padding: 20px; }
 }
 
-.promo { margin: 0 0 16px; }
+.promo { margin: 16px 0; }
 .promo a {
-  display: block;
-  padding: 7px 14px;
-  border-radius: 999px;
+  position: relative;
+  display: flex;
+  min-height: 124px;
+  overflow: hidden;
+  border-radius: var(--radius);
   background: var(--card);
   border: 1px solid var(--line);
+  border-left: 6px solid var(--promo);
+  box-shadow: var(--shadow);
   color: var(--ink);
-  font-size: 0.86rem;
-  font-weight: 700;
   text-decoration: none;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
-.promo a::after { content: " ›"; color: var(--action); }
+.promo-texte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 14px 16px;
+  margin-right: min(36%, 240px);
+}
+.promo-titre { font-size: 1.2rem; font-weight: 800; line-height: 1.15; }
+.promo-detail { font-size: 0.88rem; color: var(--ink-soft); }
+.promo-action {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--promo);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.promo-action::after { content: " ›"; }
+.promo img { position: absolute; top: 0; right: 0; width: min(36%, 240px); height: 100%; object-fit: cover; }
