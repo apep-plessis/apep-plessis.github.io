@@ -442,9 +442,12 @@ pa.addEventListener("click", () => choose(0));
 pb.addEventListener("click", () => choose(1));
 $("skip").addEventListener("click", () => {
   if (busy) return;
+  const passe = current;
   const exclure = ids(queue[0]).concat(shown).join(",");
   next();
-  if (queue.length < 1) request({ vid, exclure });
+  const n = ++seq, envoyes = sent;
+  call({}, { action: "passer", jeton: passe.jeton, exclure })
+    .then(r => r.erreur ? (queue.length < 1 && request({ vid, exclure })) : refill(r, n, envoyes), () => { if (waiting) failed(); });
 });
 
 $("cle-form").addEventListener("submit", async ev => {
