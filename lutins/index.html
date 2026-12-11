@@ -137,7 +137,66 @@ td img { width: 44px; height: 55px; object-fit: cover; border-radius: 8px; displ
   .pick span { font-size: .82rem; }
   .howto { grid-template-columns: 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { .pick { transition: none; } }
+body { overflow-x: clip; }
+.duel .pick { z-index: 1; touch-action: manipulation; }
+.pick.esquive { z-index: 5; transition: transform .35s cubic-bezier(.5, 0, .9, .6); }
+.pick.esquive.retour { transition: transform .6s cubic-bezier(.2, 1.4, .4, 1); }
+.pick.garde, .pick.emballe { cursor: not-allowed; }
+.pick.garde:hover, .pick.emballe:hover { transform: none; }
+.pick.tremble, .pq.tremble { animation: tremble .35s; }
+@keyframes tremble { 25% { transform: translateX(-6px) rotate(-2deg); } 75% { transform: translateX(6px) rotate(2deg); } }
+.pq { position: absolute; z-index: 3; pointer-events: none; }
+.pq i { position: absolute; left: -9%; width: 118%; height: 15%; border-radius: 4px;
+  background: repeating-linear-gradient(90deg, transparent 0 46px, rgb(0 0 0 / 14%) 46px 48px), linear-gradient(#fff, #f4f1ea 65%, #d8d3c8);
+  box-shadow: 0 6px 10px -2px rgb(0 0 0 / 35%), 0 1px 0 rgb(0 0 0 / 10%); transform-origin: 0 50%; animation: deroule .45s ease-out both; }
+.pq i.pend { left: 10%; top: 86%; width: 12%; height: 17%; rotate: -7deg; transform-origin: 50% 0; border-radius: 3px 3px 10px 4px;
+  background: repeating-linear-gradient(0deg, transparent 0 40px, rgb(0 0 0 / 14%) 40px 42px), linear-gradient(90deg, #fff, #f4f1ea 65%, #d8d3c8);
+  animation: pend .5s 1s ease-out both; }
+@keyframes pend { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.pq i:nth-child(1) { top: 6%; rotate: 14deg; } .pq i:nth-child(2) { top: 30%; rotate: -11deg; animation-delay: .25s; }
+.pq i:nth-child(3) { top: 56%; rotate: 8deg; animation-delay: .5s; } .pq i:nth-child(4) { top: 78%; rotate: -16deg; animation-delay: .75s; }
+@keyframes deroule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.pq b { position: absolute; left: 6%; right: 6%; top: 40%; padding: 8px 10px; background: #fff; color: #1f1e21; border: 2px dashed var(--action); border-radius: 6px;
+  rotate: -6deg; text-align: center; font-size: clamp(13px, 2.4vw, 17px); line-height: 1.2; box-shadow: 0 4px 10px rgb(0 0 0 / 25%); animation: pop .3s 1.1s ease-out both; }
+.lutin { position: absolute; z-index: 4; pointer-events: none; }
+.lutin img { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 6px 8px rgb(0 0 0 / 30%)); }
+.lutin .corps { animation: gigote 1.1s ease-in-out infinite alternate; }
+@keyframes gigote { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.lutin.coucou { z-index: 0; animation: coucou .6s ease-out both; }
+@keyframes coucou { from { transform: translateX(60%); } to { transform: none; } }
+.lutin.coucou.haut { animation-name: coucou-haut; }
+@keyframes coucou-haut { from { transform: translateY(60%); } to { transform: none; } }
+.lutin.coucou .corps { transform-origin: 50% 100%; animation: gratte .45s ease-in-out infinite alternate; }
+@keyframes gratte { from { transform: rotate(-14deg); } to { transform: rotate(-6deg) translateY(-3px); } }
+.lutin.miroir .corps { scale: -1 1; }
+.lutin .corps.pousse { animation: pousse .4s ease-in-out; }
+@keyframes pousse { 50% { transform: translateY(5%) rotate(2deg); } }
+.lutin.saute { animation: saute .55s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes saute { from { transform: translate(140px, -90px) scale(.5) rotate(25deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.lutin.plouf { animation: plouf .5s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes plouf { from { transform: translateY(70px) scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+.lutin.part { animation: part .4s ease-in both !important; }
+@keyframes part { to { transform: translateY(-40px) scale(.6); opacity: 0; } }
+.bulle { position: absolute; left: 50%; bottom: calc(100% + 10px); width: max-content; max-width: min(220px, 60vw); margin: 0;
+  transform: translateX(calc(-50% + var(--dx, 0px))); padding: 8px 12px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow);
+  font-size: 15px; font-weight: 800; line-height: 1.25; text-align: center; border: 2px solid var(--action); animation: bulle .3s .35s ease-out both; }
+.bulle::after { content: ""; position: absolute; left: calc(50% - var(--dx, 0px)); top: 100%; margin-left: -8px; border: 8px solid transparent; border-top-color: var(--action); }
+.bulle.bas { bottom: auto; top: calc(100% + 10px); }
+.bulle.bas::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: var(--action); }
+.bulle.gauche { left: auto; right: calc(100% - 6px); bottom: 45%; transform: none; animation-name: pop; }
+.bulle.gauche::after { left: 100%; top: 50%; margin: -8px 0 0; border-top-color: transparent; border-left-color: var(--action); }
+@keyframes bulle { from { opacity: 0; transform: translateX(calc(-50% + var(--dx, 0px))) scale(.6); } to { opacity: 1; transform: translateX(calc(-50% + var(--dx, 0px))); } }
+@keyframes pop { from { opacity: 0; scale: .5; } to { opacity: 1; scale: 1; } }
+.onde-farce { position: absolute; z-index: 5; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; border: 4px solid #fff; pointer-events: none;
+  box-shadow: 0 0 0 2px var(--action); animation: onde .5s ease-out forwards; }
+.bar { position: relative; min-height: 48px; }
+#skip { position: relative; z-index: 2; transition: transform .3s cubic-bezier(.2, 1.5, .4, 1); }
+#skip.bloque { pointer-events: none; }
+@media (max-width: 560px) { .bulle { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) {
+  .pick, #skip { transition: none; }
+  .lutin, .lutin .corps, .bulle { animation: none !important; }
+}
 </style>
 </head>
 <body>
@@ -313,6 +372,7 @@ const absente = id => { absentes.add(id); };
 let current = null, queue = [], shown = [], restant = null, waiting = true, busy = true, seq = 0, applied = 0, sent = 0;
 
 function message(texte) {
+  chasser();
   $("view-voter").querySelector(".duel").hidden = true;
   $("skip").hidden = true;
   $("mine").textContent = texte;
@@ -357,7 +417,138 @@ function next() {
   $("view-voter").querySelector(".duel").hidden = false;
   $("skip").hidden = false;
   counter();
+  mettreEnScene();
   busy = false;
+}
+
+const PASSER_MAX = 5, FENETRE = 15, VOTES_MIN = 3, PHOTOS_MAX = 2, PASSES_PAR_VOTE = 2;
+const scene = $("view-voter").querySelector(".scene"), skip = $("skip");
+const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const attendre = ms => pause(calme ? Math.min(ms, 300) : ms);
+const aujourdhui = new Date().toLocaleDateString("fr-CA");
+let farces = null;
+try { farces = JSON.parse(store.get("lutins-farces")); } catch (e) {}
+if (farces?.jour !== aujourdhui) farces = { jour: aujourdhui, journal: [], passes: 0 };
+let farceA = 0, farceB = 0, tours = new Map(), lutins = [], curieux = null;
+
+function noter(id, passes = 0) {
+  farces.journal = [...farces.journal, id].slice(-FENETRE);
+  farces.passes = passes;
+  store.set("lutins-farces", JSON.stringify(farces));
+}
+function suspectes() {
+  const votees = farces.journal.filter(Boolean), nPasses = farces.journal.length - votees.length, ids = new Set(votees);
+  return votees.length >= VOTES_MIN && ids.size <= PHOTOS_MAX && nPasses >= PASSES_PAR_VOTE * votees.length ? ids : new Set();
+}
+function chasser() {
+  lutins.forEach(l => { l.classList.add("part"); setTimeout(() => l.remove(), 400); });
+  lutins = [];
+  scene.querySelectorAll(".decor").forEach(d => { d.style.visibility = ""; });
+}
+function mettreEnScene() {
+  chasser();
+  [pa, pb].forEach(btn => { btn.classList.remove("garde", "esquive", "retour", "emballe", "tremble"); btn.style.transform = ""; });
+  skip.style.transform = ""; skip.classList.remove("bloque");
+  farceA = farceB = 0;
+  const s = suspectes(), duel = ids(current);
+  for (const id of tours.keys()) if (!s.has(id)) tours.delete(id);
+  const i = duel.findIndex(id => s.has(id));
+  if (i >= 0) tours.set(duel[i], (tours.get(duel[i]) || 0) + 1);
+  if (i >= 0 && tours.get(duel[i]) >= 2) emballer(i);
+  else if (farces.passes >= PASSER_MAX - 1) coucou();
+}
+function boite(el) {
+  const s = scene.getBoundingClientRect(), r = el.getBoundingClientRect();
+  return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height };
+}
+function lutin(img, entree, x, y, w, texte, cote) {
+  const l = document.createElement("div");
+  l.className = `lutin ${entree}`;
+  Object.assign(l.style, { left: `${x}px`, top: `${y}px`, width: `${w}px` });
+  if (img) {
+    l.innerHTML = `<img class="corps" src="decor/${img}.webp" alt="">`;
+    const jumeau = scene.querySelector(`.decor.${img}`);
+    if (jumeau) jumeau.style.visibility = "hidden";
+  }
+  if (texte) {
+    const b = document.createElement("p");
+    b.className = "bulle" + (cote ? ` ${cote}` : "");
+    b.textContent = texte;
+    b.setAttribute("role", "status");
+    l.append(b);
+  }
+  scene.append(l); lutins.push(l);
+  const b = l.querySelector(".bulle");
+  if (b && cote === "gauche" && x - b.offsetWidth < 4) b.classList.replace("gauche", "bas");
+  if (b && !b.classList.contains("gauche")) {
+    const gauche = x + w / 2 - b.offsetWidth / 2, marge = 4;
+    const dx = Math.max(marge - gauche, 0) + Math.min(scene.clientWidth - marge - (gauche + b.offsetWidth), 0);
+    b.style.setProperty("--dx", `${dx}px`);
+  }
+  return l;
+}
+function coucou() {
+  const etroit = scene.clientWidth < 600, b = boite(etroit ? pb : pa), w = b.w * (etroit ? .42 : .45), h = w * 1.77;
+  const x = etroit ? b.x + b.w * .5 : b.x - w * .78, y = etroit ? b.y - h * .4 : b.y + b.h * .08;
+  curieux = [lutin("gratte", etroit ? "coucou haut" : "coucou", x, y, w), lutin(null, "plouf", x, y, w, "Mais qu'est-ce qui se passe ?")];
+}
+function emballer(i) {
+  const btn = [pa, pb][i], b = boite(btn), w = b.w * .42;
+  btn.classList.add("emballe");
+  const pq = document.createElement("div");
+  pq.className = "pq";
+  Object.assign(pq.style, { left: `${b.x}px`, top: `${b.y}px`, width: `${b.w}px`, height: `${b.h}px` });
+  pq.innerHTML = '<i></i><i></i><i></i><i></i><i class="pend"></i><b>Cette photo est occupée pour le moment.<br>Veuillez repasser plus tard.</b>';
+  scene.append(pq); lutins.push(pq);
+  lutin("papier", "plouf", i ? b.x + b.w - w * .7 : b.x - w * .3, b.y + b.h - w * 1.2, w);
+}
+function trembler(btn) {
+  [btn, scene.querySelector(".pq")].forEach(e => { e.classList.remove("tremble"); void e.offsetWidth; e.classList.add("tremble"); });
+}
+async function esquive(btn, i) {
+  const sens = i === 0 ? -1 : 1, r = btn.getBoundingClientRect();
+  const dx = sens < 0 ? -(r.right + 40) : innerWidth - r.left + 40;
+  btn.classList.remove("retour");
+  btn.classList.add("esquive");
+  btn.style.transform = `translate(${dx}px, -18%) rotate(${sens * 28}deg)`;
+  await attendre(1500);
+  btn.classList.add("retour");
+  btn.style.transform = "";
+  await attendre(600);
+  btn.classList.remove("esquive", "retour");
+}
+function garde(btn) {
+  const b = boite(btn), w = b.w * .5;
+  btn.classList.add("garde");
+  lutin("assis", "plouf", b.x + (b.w - w) / 2, b.y + b.h - w * 1.69 + 8, w, "Tu l'aimes beaucoup, celle-là !");
+}
+function fuite() {
+  const bar = boite(skip.parentElement), b = boite(skip);
+  const gauche = b.x - bar.x, droite = bar.x + bar.w - b.x - b.w;
+  const dx = (gauche > droite ? -gauche : droite) * (.55 + Math.random() * .4);
+  skip.style.transform = `translate(${dx}px, ${Math.random() < .5 ? -26 : 22}px) rotate(-6deg)`;
+}
+async function bloque() {
+  busy = true;
+  curieux?.forEach(l => l.classList.add("part"));
+  skip.classList.add("bloque");
+  const b = boite(skip), w = Math.min(160, Math.max(120, b.w * .8));
+  lutin("bloque", "saute", b.x + (b.w - w) / 2, b.y + b.h - w * 1.17 + 18, w, "Tu n'arrives pas à te décider ?", "gauche");
+  const picks = [pa, pb], bloquee = picks.findIndex(x => x.classList.contains("emballe") || x.classList.contains("garde"));
+  const cible = bloquee >= 0 ? 1 - bloquee : Math.random() < .5 ? 0 : 1, p = boite(picks[cible]), wp = p.w * .55, hp = wp * 1.592;
+  const doigtX = p.x + p.w * (cible ? .2 : .8), doigtY = p.y + p.h * .62;
+  await attendre(500);
+  const pousseur = lutin("appuie", cible ? "saute miroir" : "saute", cible ? doigtX - wp * .711 : doigtX - wp * .289, doigtY - hp * .949, wp,
+    "Moi, je vais voter pour celle-là !");
+  await attendre(1100);
+  pousseur.querySelector(".corps").classList.add("pousse");
+  await attendre(200);
+  const o = Object.assign(document.createElement("div"), { className: "onde-farce" });
+  Object.assign(o.style, { left: `${doigtX}px`, top: `${doigtY}px` });
+  scene.append(o); setTimeout(() => o.remove(), 520);
+  picks[cible].classList.add("win"); picks[1 - cible].classList.add("lose");
+  await attendre(2600);
+  passer(0);
 }
 const DEMO = [
   [["chocolat", "Le lutin gourmand"], ["sapin", "Le lutin emballeur"]],
@@ -425,8 +616,17 @@ function request(params, body) {
 const pause = ms => new Promise(r => setTimeout(r, ms));
 
 async function choose(i) {
-  if (busy) return; busy = true;
+  if (busy) return;
   const [win, lose] = i === 0 ? [pa, pb] : [pb, pa];
+  if (suspectes().has(current.paire[i].id)) {
+    if (win.classList.contains("emballe")) return trembler(win);
+    farceB++;
+    if (farceB === 1) return esquive(win, i);
+    if (farceB === 2) return garde(win);
+    return;
+  }
+  busy = true;
+  noter(current.paire[i].id);
   win.classList.add("win"); lose.classList.add("lose");
   const voted = current;
   const exclure = ids(queue[0]).concat(ids(voted), shown).join(",");
@@ -442,13 +642,20 @@ pa.addEventListener("click", () => choose(0));
 pb.addEventListener("click", () => choose(1));
 $("skip").addEventListener("click", () => {
   if (busy) return;
+  if (farces.passes < PASSER_MAX) return passer();
+  farceA++;
+  if (farceA === 1) fuite();
+  if (farceA === 2) bloque();
+});
+function passer(passes = farces.passes + 1) {
+  noter(null, passes);
   const passe = current;
   const exclure = ids(queue[0]).concat(shown).join(",");
   next();
   const n = ++seq, envoyes = sent;
   call({}, { action: "passer", jeton: passe.jeton, exclure })
     .then(r => r.erreur ? (queue.length < 1 && request({ vid, exclure })) : refill(r, n, envoyes), () => { if (waiting) failed(); });
-});
+}
 
 $("cle-form").addEventListener("submit", async ev => {
   ev.preventDefault();
