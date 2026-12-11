@@ -454,8 +454,11 @@ function mettreEnScene() {
   for (const id of tours.keys()) if (!s.has(id)) tours.delete(id);
   const i = duel.findIndex(id => s.has(id));
   if (i >= 0) tours.set(duel[i], (tours.get(duel[i]) || 0) + 1);
-  if (i >= 0 && tours.get(duel[i]) >= 2) emballer(i);
+  if (i >= 0 && tours.get(duel[i]) >= 2) { emballer(i); signaler("pq", duel[i]); }
   else if (farces.passes >= PASSER_MAX - 1) coucou();
+}
+function signaler(farce, photo) {
+  call({}, { action: "farce", jeton: current.jeton, farce, photo }).catch(() => {});
 }
 function boite(el) {
   const s = scene.getBoundingClientRect(), r = el.getBoundingClientRect();
@@ -621,7 +624,7 @@ async function choose(i) {
   if (suspectes().has(current.paire[i].id)) {
     if (win.classList.contains("emballe")) return trembler(win);
     farceB++;
-    if (farceB === 1) return esquive(win, i);
+    if (farceB === 1) { signaler("esquive", current.paire[i].id); return esquive(win, i); }
     if (farceB === 2) return garde(win);
     return;
   }
