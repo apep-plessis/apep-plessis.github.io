@@ -138,6 +138,13 @@ td img { width: 44px; height: 55px; object-fit: cover; border-radius: 8px; displ
   .howto { grid-template-columns: 1fr; }
 }
 body { overflow-x: clip; }
+.gagnant { position: relative; max-width: 420px; margin: 0 auto; }
+.gagnant img.photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; box-sizing: border-box; border: 8px solid #fff;
+  border-radius: var(--radius); box-shadow: var(--shadow); }
+.gagnant figcaption { margin: 14px 0 0; text-align: center; font-weight: 800; font-size: 1.25rem; text-wrap: balance; }
+.gagnant .coucou-gagnant { position: absolute; right: -34px; bottom: 60px; width: 130px; pointer-events: none; }
+.bravo { max-width: 560px; margin: 10px auto 0; text-align: center; text-wrap: balance; }
+@media (max-width: 560px) { .gagnant { max-width: 320px; } .gagnant .coucou-gagnant { right: -14px; width: 96px; } }
 .duel .pick { z-index: 1; touch-action: manipulation; }
 .pick.esquive { z-index: 5; transition: transform .35s cubic-bezier(.5, 0, .9, .6); }
 .pick.esquive.retour { transition: transform .6s cubic-bezier(.2, 1.4, .4, 1); }
@@ -215,7 +222,22 @@ body { overflow-x: clip; }
   <p class="promo" id="promo" hidden></p>
 
   <main>
-    <section id="view-voter">
+    <section id="view-resultat">
+      <h2 class="q">Et le lutin le plus farceur est…</h2>
+      <figure class="gagnant">
+        <img class="photo" src="photos/1_f8oPDvVUKA8NiTPA8Cxt4Uxf_WpffCN.webp" width="750" height="1000" alt="Un lutin fait l'ange dans la farine sur une plaque de four, un autre le regarde, assis sur un rouleau d'essuie-tout">
+        <img class="coucou-gagnant" src="decor/salut.webp" alt="">
+        <figcaption>« Nous aussi on veut faire des crêpes 😄 »</figcaption>
+      </figure>
+      <p class="bravo">Bravo à la famille gagnante, et merci à toutes celles qui ont participé : 34 photos et plus de 7 500 votes !</p>
+      <div class="follow">
+        <p>Suivez la vie de l'APEP sur nos réseaux.</p>
+        <a href="https://www.facebook.com/people/APEP-Association-des-Parents-d%C3%89l%C3%A8ve-du-Plessis-Belleville/61593023807080/" target="_blank" rel="noopener">Suivre la page Facebook</a>
+        <a href="https://www.instagram.com/apep.plessis/" target="_blank" rel="noopener">Suivre le compte Instagram</a>
+      </div>
+    </section>
+
+    <section id="view-voter" hidden>
       <div class="scene">
       <img class="decor pendu" src="decor/pendu.webp" alt="">
       <img class="decor salut" src="decor/salut.webp" alt="">
@@ -304,7 +326,7 @@ body { overflow-x: clip; }
       <form class="actions" id="cle-form">
         <input type="password" id="cle" placeholder="Clé des coulisses" autocomplete="current-password" required>
         <button type="submit" class="main">Afficher</button>
-        <a href="#">Retour au vote</a>
+        <a href="#">Retour au résultat</a>
       </form>
       <section class="zone" id="zone-attente" hidden>
         <h2>Photos à valider <button type="button" id="attente-maj">Actualiser</button></h2>
@@ -341,7 +363,6 @@ import { promosActives, lignePromo } from "../js/promos.js";
 
 const API = "https://script.google.com/macros/s/AKfycbxUkATP8k3pFilHGCCsqRspuAwKN_lH0t2bJkhBGhqufyYD6cCocR0aj67V3Cq-KZT-/exec";
 const FOLLOW_AFTER = 5;
-const FIN_DEPOTS = new Date("2026-12-21T00:00:00+01:00");
 const FACEBOOK = "https://www.facebook.com/people/APEP-Association-des-Parents-d%C3%89l%C3%A8ve-du-Plessis-Belleville/61593023807080/";
 const ENCARTS = [
   { texte: "Merci pour vos votes ! Toutes les photos sont aussi sur nos réseaux.",
@@ -882,14 +903,11 @@ $("ajout-form").addEventListener("submit", async ev => {
 
 function route() {
   const coulisses = location.hash === "#coulisses";
-  $("view-voter").hidden = coulisses;
+  $("view-resultat").hidden = coulisses;
   $("view-coulisses").hidden = !coulisses;
 }
 addEventListener("hashchange", route);
 route();
-$("envoi").hidden = Date.now() >= FIN_DEPOTS;
-if (!API) failed();
-else request({ vid });
 </script>
 </body>
 </html>
